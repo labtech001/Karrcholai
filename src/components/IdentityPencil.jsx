@@ -7,6 +7,15 @@ import React, { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 import imgKalium     from '../assets/identy/kalium.jpg'
+import imgKarisalMann from '../assets/identy/Karisal Mann.jpg'
+import imgAlluvialSoil from '../assets/identy/alluvial soils.jpg'
+import imgRedSoil from '../assets/identy/Red Soil.jpg'
+import imgRock from '../assets/identy/Rock.jpg'
+import imgConservation from '../assets/identy/Conservation.jpg'
+import imgHabitat from '../assets/identy/Habitat.jpg'
+import imgLandscape from '../assets/identy/landscape.jpg'
+import imgAfforestation from '../assets/identy/Afforestation.jpg'
+import imgInterdependence from '../assets/identy/Interdependence.jpg'
 import imgAluminium  from '../assets/identy/Aluminium.jpg'
 import imgIron       from '../assets/identy/iron.jpg'
 import imgChromium   from '../assets/identy/Chromium.jpg'
@@ -20,18 +29,18 @@ import imgRuthenium  from '../assets/identy/Ruthenium.jpg'
 const KARR_COLOR   = '#7a1d35'
 const CHOLAI_COLOR = '#2D6A4F'
 
-/* Order matches image: K,Al,Ru,Rh,Cr,H,O,Li,Ar,Fe spelling KARRCHOLAI */
+/* Alternating left/right: KARR = left, CHOLAI = right */
 const ITEMS = [
-  { id:0, ch:'K', zone:'KARR',   principle:'Keystone',      symbol:'K',  element:'Kalium',    num:19, mass:'39.098', img:imgKalium,    accent:'#C9714A', tag:'Foundation · Structure',  desc:'Strong foundations and the right beginning.' },
-  { id:1, ch:'A', zone:'CHOLAI', principle:'Architecture',  symbol:'Al', element:'Aluminium', num:13, mass:'26.982', img:imgAluminium, accent:'#6a9ebe', tag:'Design · Form',            desc:'Thoughtful design shaped around how people live.' },
-  { id:2, ch:'R', zone:'KARR',   principle:'Resilience',    symbol:'Ru', element:'Ruthenium', num:44, mass:'101.07', img:imgRuthenium, accent:'#7aa0c0', tag:'Strength · Durability',   desc:'Construction designed to endure changing conditions and time.' },
-  { id:3, ch:'R', zone:'CHOLAI', principle:'Reliability',   symbol:'Rh', element:'Rhodium',   num:45, mass:'102.91', img:imgRhodium,   accent:'#c89880', tag:'Trust · Consistency',     desc:'Consistent quality, responsibility and dependable execution.' },
-  { id:4, ch:'C', zone:'KARR',   principle:'Craftsmanship', symbol:'Cr', element:'Chromium',  num:24, mass:'51.996', img:imgChromium,  accent:'#d4c090', tag:'Precision · Quality',     desc:'Careful workmanship in every detail.' },
-  { id:5, ch:'H', zone:'CHOLAI', principle:'Harmony',       symbol:'H',  element:'Hydrogen',  num:1,  mass:'1.008',  img:imgHydrogen,  accent:'#5aa0c8', tag:'Balance · Vastu',         desc:'Balance between the home, people and surroundings.' },
-  { id:6, ch:'O', zone:'KARR',   principle:'Optimization',  symbol:'O',  element:'Oxygen',    num:8,  mass:'15.999', img:imgO2,        accent:'#5aaa80', tag:'Efficiency · Value',      desc:'Making thoughtful use of space, materials, energy and resources.' },
-  { id:7, ch:'L', zone:'CHOLAI', principle:'Longevity',     symbol:'Li', element:'Lithium',   num:3,  mass:'6.941',  img:imgLithium,   accent:'#d4aa55', tag:'Generations · Future',    desc:'Creating homes intended to serve generations.' },
-  { id:8, ch:'A', zone:'KARR',   principle:'Aesthetics',    symbol:'Ar', element:'Argon',     num:18, mass:'39.948', img:imgArgon,     accent:'#9b88c8', tag:'Beauty · Culture',        desc:'Beauty that works together with function.' },
-  { id:9, ch:'I', zone:'CHOLAI', principle:'Integrity',     symbol:'Iron', element:'Fe',      num:26, mass:'55.845', img:imgIron,      accent:'#c8a882', tag:'Honesty · Trust',         desc:'Honest decisions, transparent practices and responsible construction.' },
+  { id:0, ch:'K', zone:'KARR',   principle:'Karisal Mann',    symbol:'K',  element:'Karisal Mann',    num:19, mass:'39.098', img:imgKarisalMann,    accent:'#C9714A', tag:'Soil · Native Land',       desc:'The richness of our native soil — the very ground our homes are built upon.',       traits:[{icon:'🌱',label:'Native Soil'},{icon:'🏡',label:'Rooted Living'},{icon:'💪',label:'Natural Strength'}] },
+  { id:1, ch:'A', zone:'CHOLAI', principle:'Alluvial Soil',   symbol:'A',  element:'Alluvial Soil',   num:13, mass:'26.982', img:imgAlluvialSoil,   accent:'#6a9ebe', tag:'Fertility · Foundation',   desc:'The foundation of fertile land — nourishing everything that rises from it.',         traits:[{icon:'🌊',label:'River-Born'},{icon:'🌾',label:'Fertility'},{icon:'🏗️',label:'Firm Base'}] },
+  { id:2, ch:'R', zone:'KARR',   principle:'Red Soil',        symbol:'R',  element:'Red Soil',        num:44, mass:'101.07', img:imgRedSoil,        accent:'#c0442a', tag:'Strength · Natural Earth',  desc:'The strength of natural earth — resilient, grounded and enduring.',                 traits:[{icon:'🔴',label:'Iron-Rich'},{icon:'⛰️',label:'Resilience'},{icon:'🧱',label:'Durability'}] },
+  { id:3, ch:'R', zone:'CHOLAI', principle:'Rock',            symbol:'R',  element:'Rock',            num:45, mass:'102.91', img:imgRock,           accent:'#c89880', tag:'Stability · Construction',  desc:'The strength and stability of construction — solid foundations that stand for generations.', traits:[{icon:'🪨',label:'Solid Core'},{icon:'🏛️',label:'Timeless'},{icon:'🔩',label:'Stability'}] },
+  { id:4, ch:'C', zone:'KARR',   principle:'Conservation',    symbol:'C',  element:'Conservation',    num:24, mass:'51.996', img:imgConservation,   accent:'#4a9a5a', tag:'Nature · Resources',        desc:'Protecting natural resources for a better tomorrow.',                               traits:[{icon:'🌿',label:'Eco-Guard'},{icon:'♻️',label:'Sustainable'},{icon:'🌍',label:'Future-First'}] },
+  { id:5, ch:'H', zone:'CHOLAI', principle:'Habitat',         symbol:'H',  element:'Habitat',         num:1,  mass:'1.008',  img:imgHabitat,        accent:'#5aa0c8', tag:'Life · Home',              desc:'Providing a home for all life forms — where every being belongs.',                  traits:[{icon:'🐦',label:'All Life'},{icon:'🌳',label:'Shelter'},{icon:'❤️',label:'Belonging'}] },
+  { id:6, ch:'O', zone:'KARR',   principle:'Oxygen',          symbol:'O',  element:'Oxygen',          num:8,  mass:'15.999', img:imgO2,             accent:'#5aaa80', tag:'Breath · Life',            desc:'Essential for life — clean air and green spaces at the heart of every home.',        traits:[{icon:'💨',label:'Clean Air'},{icon:'🌬️',label:'Breath of Life'},{icon:'🌲',label:'Green Spaces'}] },
+  { id:7, ch:'L', zone:'CHOLAI', principle:'Landscape',       symbol:'L',  element:'Landscape',       num:3,  mass:'6.941',  img:imgLandscape,      accent:'#3d8c5a', tag:'Green · Beauty',           desc:'Creating a green and beautiful environment that lives and breathes.',               traits:[{icon:'🏞️',label:'Scenic'},{icon:'🌼',label:'Beauty'},{icon:'🌱',label:'Living Green'}] },
+  { id:8, ch:'A', zone:'KARR',   principle:'Afforestation',   symbol:'A',  element:'Afforestation',   num:18, mass:'39.948', img:imgAfforestation,  accent:'#2D6A4F', tag:'Trees · Future',           desc:'Increasing tree cover — growing a greener future, one home at a time.',             traits:[{icon:'🌳',label:'Tree Cover'},{icon:'🌱',label:'New Growth'},{icon:'🔮',label:'Future Vision'}] },
+  { id:9, ch:'I', zone:'CHOLAI', principle:'Interdependence', symbol:'I',  element:'Interdependence', num:26, mass:'55.845', img:imgInterdependence, accent:'#c8a882', tag:'Harmony · Nature',        desc:'Living in harmony with nature — where humans and the earth thrive together.',       traits:[{icon:'🤝',label:'Harmony'},{icon:'🌏',label:'Earth & Us'},{icon:'♾️',label:'Balance'}] },
 ]
 
 /* ── Popup — side-by-side layout ───────────────────────────────── */
@@ -168,16 +177,16 @@ function Popup({ el, onClose }) {
                         <div style={{ fontSize:6.5, fontWeight:700, letterSpacing:'.28em', textTransform:'uppercase', color:'rgba(26,26,26,0.28)', fontFamily:'"Manrope",sans-serif', marginBottom:3 }}>Symbol</div>
                         <div style={{ fontSize:22, fontWeight:900, color:cur.accent, fontFamily:'"Barlow Condensed",sans-serif', lineHeight:1 }}>{cur.symbol}</div>
                       </div>
-                      <div style={{ width:1, height:28, background:'rgba(26,26,26,0.08)' }} />
-                      <div>
-                        <div style={{ fontSize:6.5, fontWeight:700, letterSpacing:'.28em', textTransform:'uppercase', color:'rgba(26,26,26,0.28)', fontFamily:'"Manrope",sans-serif', marginBottom:3 }}>Atomic №</div>
-                        <div style={{ fontSize:13, fontWeight:700, color:'rgba(26,26,26,0.55)', fontFamily:'monospace' }}>{cur.num}</div>
-                      </div>
-                      <div style={{ width:1, height:28, background:'rgba(26,26,26,0.08)' }} />
-                      <div>
-                        <div style={{ fontSize:6.5, fontWeight:700, letterSpacing:'.28em', textTransform:'uppercase', color:'rgba(26,26,26,0.28)', fontFamily:'"Manrope",sans-serif', marginBottom:3 }}>Mass</div>
-                        <div style={{ fontSize:11, fontWeight:700, color:'rgba(26,26,26,0.45)', fontFamily:'monospace' }}>{cur.mass}</div>
-                      </div>
+                    </div>
+                    {/* Traits icon cards */}
+                    <div style={{ marginTop:16, display:'flex', gap:8 }}>
+                      {cur.traits.map((t, i) => (
+                        <div key={i} style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:6, padding:'12px 8px', borderRadius:12, background:`linear-gradient(145deg,${cur.accent}0e,${cur.accent}05)`, border:`1px solid ${cur.accent}20`, textAlign:'center' }}>
+                          <div style={{ fontSize:22, lineHeight:1 }}>{t.icon}</div>
+                          <div style={{ width:20, height:1.5, borderRadius:1, background:cur.accent, opacity:0.4 }} />
+                          <span style={{ fontSize:8, fontWeight:700, letterSpacing:'.12em', textTransform:'uppercase', color:'rgba(26,26,26,0.50)', fontFamily:'"Manrope",sans-serif', lineHeight:1.3 }}>{t.label}</span>
+                        </div>
+                      ))}
                     </div>
                   </motion.div>
                 </AnimatePresence>
